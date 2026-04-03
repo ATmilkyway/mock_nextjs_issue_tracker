@@ -9,6 +9,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createIssueSchema } from "@/app/validationSchema";
 import { z } from "zod";
+import ErrorMessage from "@/app/components/ErrorMessage";
 
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
@@ -49,11 +50,7 @@ const NewIssuesPage = () => {
         className="space-y-3"
       >
         <TextField.Root placeholder="Title" {...register("title")} />
-        {errors?.title && (
-          <Text color="red" as="p">
-            {errors.title.message}
-          </Text>
-        )}
+        <ErrorMessage>{errors.title?.message}</ErrorMessage>
         <Controller
           name="description"
           control={control}
@@ -61,11 +58,10 @@ const NewIssuesPage = () => {
             <SimpleMDE {...field} placeholder="Description" />
           )}
         />
-        {errors?.description && (
-          <Text color="red" as="p">
-            {errors.description.message}
-          </Text>
-        )}
+
+        <Text color="red" as="p">
+          <ErrorMessage>{errors.description?.message}</ErrorMessage>
+        </Text>
 
         <Button>Submit New Issue</Button>
       </form>
