@@ -1,16 +1,6 @@
 import prisma from "@/prisma/client";
 import { NextRequest, NextResponse } from "next/server";
-import z from "zod";
-
-const createIssueSchema = z.object({
-  title: z
-    .string({ error: "Title is required" })
-    .min(1, { message: "Title is required" })
-    .max(255, { message: "Title must be at most 255 characters long" }),
-  description: z
-    .string({ error: "Description is required" })
-    .min(1, { message: "Description cannot be empty" }),
-});
+import { createIssueSchema } from "../../validationSchema";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
