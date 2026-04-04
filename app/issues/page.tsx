@@ -2,16 +2,14 @@ import prisma from "@/prisma/client";
 import { Button, Table } from "@radix-ui/themes";
 import Link from "next/link";
 import IssueStatusBadge from "../components/IssueStatusBadge";
-
+import delay from "delay";
+import IssuesActions from "./IssuesActions";
 const IssuesPage = async () => {
+  await delay(4000);
   const issues = await prisma.issue.findMany();
   return (
     <div>
-      <div className="mb-5">
-        <Button>
-          <Link href="/issues/new">New Issues</Link>
-        </Button>
-      </div>
+      <IssuesActions />
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
