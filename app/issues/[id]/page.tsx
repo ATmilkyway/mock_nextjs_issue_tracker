@@ -3,11 +3,14 @@ import prisma from "@/prisma/client";
 import { Card, Flex, Heading, Text } from "@radix-ui/themes";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+  import delay from "delay";
+
 interface Props {
   params: Promise<{ id: string }>;
 }
 
 const IssueDetailPage = async ({ params }: Props) => {
+  await delay(5000)
   const { id } = await params;
   const issueId = parseInt(id);
   if (!issueId || isNaN(issueId)) notFound();

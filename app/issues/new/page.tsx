@@ -18,6 +18,7 @@ const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
 
 type IssueForm = z.infer<typeof createIssueSchema>;
 
+
 const NewIssuesPage = () => {
   const [error, serError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
