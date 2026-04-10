@@ -1,7 +1,6 @@
-import {z} from "zod";
+import { z } from "zod";
 
- 
-export const createIssueSchema = z.object({
+export const issueSchema = z.object({
   title: z
     .string({ error: "Title is required" })
     .min(1, { message: "Title is required" })
