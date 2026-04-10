@@ -38,6 +38,7 @@ const IssueForm = ({ issue }: { issue?: Issue }) => {
       if (issue) await axios.patch(`/api/issues/${issue.id}`, data);
       else await axios.post("/api/issues", data);
       router.push("/issues");
+      // router.refresh() // for next15 stale time is 0 so we don't need it 
     } catch (error) {
       setSubmitting(true);
       console.log(error);

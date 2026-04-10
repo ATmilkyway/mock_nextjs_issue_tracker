@@ -45,4 +45,79 @@ const IssuesPage = async () => {
   );
 };
 
+// export const dynamic = 'force-dynamic';
+// export const revalidate = 0;
+
 export default IssuesPage;
+
+// to load a specific section of loading / suspense
+
+// import prisma from "@/prisma/client";
+// import { Table, Skeleton } from "@radix-ui/themes";
+// import { Link, IssueStatusBadge } from "../components/";
+// import IssuesActions from "./IssuesActions";
+// import delay from "delay";
+// import { Suspense } from "react";
+
+// // 1. Create a wrapper component for the Badge that fetches or delays
+// interface StatusProps {
+//   status: any; // Use your specific Status type from Prisma
+// }
+
+// const AsyncStatusBadge = async ({ status }: StatusProps) => {
+//   // Simulate a specific delay for the status check
+//   await delay(2000);
+//   return <IssueStatusBadge status={status} />;
+// };
+
+// const IssuesPage = async () => {
+//   // Fetch the issues list immediately
+//   const issues = await prisma.issue.findMany();
+
+//   return (
+//     <div>
+//       <IssuesActions />
+//       <Table.Root variant="surface">
+//         <Table.Header>
+//           <Table.Row>
+//             <Table.ColumnHeaderCell>Issue</Table.ColumnHeaderCell>
+//             <Table.ColumnHeaderCell className="hidden md:table-cell">
+//               Status
+//             </Table.ColumnHeaderCell>
+//             <Table.ColumnHeaderCell className="hidden md:table-cell">
+//               Created
+//             </Table.ColumnHeaderCell>
+//           </Table.Row>
+//         </Table.Header>
+//         <Table.Body>
+//           {issues.map((issue) => (
+//             <Table.Row key={issue.id}>
+//               <Table.Cell>
+//                 <Link href={`/issues/${issue.id}`}> {issue.title}</Link>
+//                 {/* Mobile Status - also using Suspense */}
+//                 <div className="block md:hidden">
+//                   <Suspense fallback={<Skeleton width="50px" height="20px" />}>
+//                     <AsyncStatusBadge status={issue.status} />
+//                   </Suspense>
+//                 </div>
+//               </Table.Cell>
+
+//               {/* Desktop Status - THE SPECIFIC LOADING SECTION */}
+//               <Table.Cell className="hidden md:table-cell">
+//                 <Suspense fallback={<Skeleton width="60px" height="24px" />}>
+//                    <AsyncStatusBadge status={issue.status} />
+//                 </Suspense>
+//               </Table.Cell>
+
+//               <Table.Cell className="hidden md:table-cell">
+//                 {issue.createdAt.toDateString()}
+//               </Table.Cell>
+//             </Table.Row>
+//           ))}
+//         </Table.Body>
+//       </Table.Root>
+//     </div>
+//   );
+// };
+
+// export default IssuesPage;
