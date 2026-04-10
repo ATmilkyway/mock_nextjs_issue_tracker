@@ -1,16 +1,16 @@
 import prisma from "@/prisma/client";
 import { Box, Grid } from "@radix-ui/themes";
-import delay from "delay";
 import { notFound } from "next/navigation";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
+// import delay from "delay";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
 const IssueDetailPage = async ({ params }: Props) => {
-  await delay(5000);
+  // await delay(5000);
   const { id } = await params;
   const issueId = parseInt(id);
   if (!issueId || isNaN(issueId)) notFound();
