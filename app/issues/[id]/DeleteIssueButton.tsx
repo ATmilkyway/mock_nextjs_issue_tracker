@@ -1,4 +1,5 @@
 "use client";
+import { Spinner } from "@/app/components";
 import { AlertDialog, Button, Flex } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -6,15 +7,18 @@ import { useState } from "react";
 
 const DeleteIssueButton = ({ issueId }: { issueId: number }) => {
   const [error, setError] = useState(false);
+  const [isDeleting, setDelete] = useState(false);
   const router = useRouter();
   // onDelete
   const deleteIssue = async () => {
     try {
-      await axios.delete("/apd/issues/" + issueId);
+      setDelete(true);
+      await axios.delete("/api/issues/" + issueId);
       router.push("/issues/");
       router.refresh();
     } catch (error) {
       setError(true);
+      setDelete(false);
     }
   };
 
@@ -22,7 +26,9 @@ const DeleteIssueButton = ({ issueId }: { issueId: number }) => {
     <>
       <AlertDialog.Root>
         <AlertDialog.Trigger>
-          <Button color="red">Delete Issue</Button>
+          <Button color="red" disabled={isDeleting}>
+            {isDeleting && <Spinner />}Delete Issue
+          </Button>
         </AlertDialog.Trigger>
         <AlertDialog.Content>
           <AlertDialog.Title>Confirm Deletion</AlertDialog.Title>

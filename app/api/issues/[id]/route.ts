@@ -1,9 +1,7 @@
 import { issueSchema } from "@/app/validationSchema";
 import prisma from "@/prisma/client";
-import { error } from "console";
-import { Princess_Sofia } from "next/font/google";
 import { NextRequest, NextResponse } from "next/server";
-
+import delay from "delay";
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
@@ -41,6 +39,7 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+//  await delay(10_000);
   const { id } = await params;
   const issue = await prisma.issue.findUnique({
     where: { id: parseInt(id) },
