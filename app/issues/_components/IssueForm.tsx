@@ -56,6 +56,7 @@ const IssueForm = ({ issue }: { issue?: Issue }) => {
           defaultValue={issue?.title}
           placeholder="Title"
           {...register("title")}
+          autoFocus={!issue}
         />
         <ErrorMessage>{errors.title?.message}</ErrorMessage>
         <Controller

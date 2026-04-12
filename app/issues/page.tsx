@@ -2,11 +2,27 @@ import prisma from "@/prisma/client";
 import { Table } from "@radix-ui/themes";
 import { Link, IssueStatusBadge } from "../components/";
 import IssuesActions from "./IssuesActions";
+import { Status } from "../generated/prisma/enums";
 // import delay from "delay";
 
-const IssuesPage = async () => {
+interface SearchProps {
+  searchParams: Promise<{ status: Status }>;
+}
+
+const IssuesPage = async ({ searchParams }: SearchProps) => {
   // await delay(4000);
-  const issues = await prisma.issue.findMany();
+  // const resolvedParams = await searchParams;
+  // const status = resolvedParams.status;
+  // console.log("Current Status:", status);
+  //  const status = (await searchParams).status
+  const { status: rawStatus } = await searchParams;
+  const statuses = Object.values(Status);
+  const status = statuses.includes(rawStatus) ? rawStatus : undefined;
+  const issues = await prisma.issue.findMany({
+    where: {
+      status,
+    },
+  });
   return (
     <div>
       <IssuesActions />
