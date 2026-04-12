@@ -1,20 +1,21 @@
-import { issueSchema } from "@/app/validationSchema";
-import prisma from "@/prisma/client";
+import { patchSchema } from "@/app/validationSchema";
 import { NextRequest, NextResponse } from "next/server";
 import delay from "delay";
 import { getServerSession } from "next-auth";
 import authOptions from "@/app/auth/authOptions";
+import prisma from "@/prisma/client";
+
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const session = await getServerSession(authOptions);
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const body = await request.json();
   const { id } = await params;
-  const validation = issueSchema.safeParse(body);
+  const validation = patchSchema.safeParse(body);
   if (!validation.success)
     return NextResponse.json(
       validation.error.issues.map((issue) => ({
@@ -23,6 +24,20 @@ export async function PATCH(
       })),
       { status: 400 },
     );
+
+  const { title, description, assignedToUserId } = body;
+  if (assignedToUserId) {
+    const user = await prisma.user.findUnique({
+      where: { id: assignedToUserId },
+    });
+    if (!user)
+      return NextResponse.json(
+        {
+          error: "Invalid user.",
+        },
+        { status: 400 },
+      );
+  }
 
   const issue = await prisma.issue.findUnique({
     where: { id: parseInt(id) },
@@ -34,7 +49,9 @@ export async function PATCH(
   const updateIssue = await prisma.issue.update({
     where: { id: issue.id },
     data: {
-      ...validation.data,
+      title: title ?? undefined,
+      description: description ?? undefined,
+      assignedToUserId: assignedToUserId ?? null,  
     },
   });
 
@@ -45,7 +62,7 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  //  await delay(10_000);
+  // await delay(10_000);
   const session = await getServerSession(authOptions);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
