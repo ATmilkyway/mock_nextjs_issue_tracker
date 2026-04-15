@@ -1,12 +1,20 @@
 import prisma from "@/prisma/client";
 import { Table } from "@radix-ui/themes";
-import { Link, IssueStatusBadge } from "../components/";
+import { IssueStatusBadge } from "../components/";
+import Link from "next/link";
 import IssuesActions from "./IssuesActions";
 import { Status } from "../generated/prisma/enums";
+import { Issue } from "../generated/prisma/client";
+import { ArrowUpIcon } from "@radix-ui/react-icons";
 // import delay from "delay";
 
+const columns: { label: string; value: keyof Issue; className?: string }[] = [
+  { label: "Issue", value: "title" },
+  { label: "Status", value: "status", className: "hidden md:table-cell" },
+  { label: "Created", value: "createdAt", className: "hidden md:table-cell" },
+];
 interface SearchProps {
-  searchParams: Promise<{ status: Status }>;
+  searchParams: Promise<{ status: Status; orderBy: keyof Issue }>;
 }
 
 const IssuesPage = async ({ searchParams }: SearchProps) => {
@@ -15,7 +23,7 @@ const IssuesPage = async ({ searchParams }: SearchProps) => {
   // const status = resolvedParams.status;
   // console.log("Current Status:", status);
   //  const status = (await searchParams).status
-  const { status: rawStatus } = await searchParams;
+  const { status: rawStatus, orderBy } = await searchParams;
   const statuses = Object.values(Status);
   const status = statuses.includes(rawStatus) ? rawStatus : undefined;
   const issues = await prisma.issue.findMany({
@@ -29,13 +37,22 @@ const IssuesPage = async ({ searchParams }: SearchProps) => {
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeaderCell>Issue</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Status
-            </Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Created
-            </Table.ColumnHeaderCell>
+            {columns.map((c) => (
+              <Table.ColumnHeaderCell key={c.value} className={c.className}>
+                <Link
+                  href={{
+                    // pathname: "/issues",
+                    query: {
+                      status,
+                      orderBy: c.value,
+                    },
+                  }}
+                >
+                  {c.label}
+                </Link>
+                {orderBy === c.value && <ArrowUpIcon className="inline ml-1" />}
+              </Table.ColumnHeaderCell>
+            ))}
           </Table.Row>
         </Table.Header>
         <Table.Body>
